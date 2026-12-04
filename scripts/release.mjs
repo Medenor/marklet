@@ -154,12 +154,7 @@ export class GitHub {
     if (allow404 && res.status === 404) return null;
     if (!res.ok) {
       const text = (await res.text()).slice(0, 300);
-      const hint =
-        res.status === 401
-          ? " (token missing, expired or revoked)"
-          : res.status === 403
-            ? " (token lacks a required scope or write access to repositories; the response below names the scope)"
-            : "";
+      const hint = res.status === 401 ? " (token missing, expired or revoked)" : "";
       const path = new URL(url).pathname;
       throw new ReleaseError(`${method} ${path} failed: HTTP ${res.status}${hint}. ${text}`);
     }

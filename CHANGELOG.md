@@ -12,6 +12,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Fixed
 
+- `make release` reports GitHub’s HTTP 403 response without assuming a token permission problem.
 - `make release`: a network error while reading from GitHub is retried (up to three attempts) and reported with its cause, instead of a bare `fetch failed`.
 - `package-lock.json` had the root version `2.0.0` while `package.json` said `1.1.0`. Both are now kept in step by `make release-prepare`.
 
