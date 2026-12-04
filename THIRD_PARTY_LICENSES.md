@@ -26,7 +26,7 @@ The built file `dist/marklet.html` bundles the following packages. This list is 
 | @lezer/markdown | 1.8.1 | MIT |
 | @marijn/find-cluster-break | 1.0.4 | MIT |
 | crelt | 1.0.7 | MIT |
-| dompurify | 3.4.17 | (MPL-2.0 OR Apache-2.0) |
+| dompurify | 3.5.1 | (MPL-2.0 OR Apache-2.0) |
 | marked | 18.2.0 | MIT |
 | marked-footnote | 1.4.0 | MIT |
 | style-mod | 4.1.4 | MIT |

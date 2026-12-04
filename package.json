@@ -1,6 +1,6 @@
 {
   "name": "marklet",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "private": true,
   "description": "A portable, single-file, offline Markdown editor with live preview. Modern rewrite of marqdown.",
   "license": "MIT",
@@ -39,7 +39,7 @@
     "@codemirror/state": "^6.7.6",
     "@codemirror/view": "^6.43.15",
     "@lezer/highlight": "^1.2.5",
-    "dompurify": "^3.4.17",
+    "dompurify": "^3.5.1",
     "marked": "^18.2.0",
     "marked-footnote": "^1.4.0"
   },
