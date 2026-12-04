@@ -127,7 +127,9 @@ function fakeGitHub({ token = "secret-token", push = true, omitAssets = false, d
     };
     if (req.headers.authorization !== `Bearer ${token}`) return send(401, { message: "Bad credentials" });
     let m;
-    if (req.method === "GET" && url.pathname === "/api/user") return send(200, { login: "medenor" });
+    if (req.method === "GET" && url.pathname === "/api/user") {
+      return state.userForbidden ? send(403, state.userForbidden) : send(200, { login: "medenor" });
+    }
     if (req.method === "GET" && url.pathname === REPO) return send(200, { permissions: { push } });
     if (req.method === "GET" && (m = /^\/api\/files\/(\d+)\/(.+)$/.exec(url.pathname))) {
       const f = state.files.get(url.pathname);
@@ -177,7 +179,7 @@ function fakeGitHub({ token = "secret-token", push = true, omitAssets = false, d
   );
 }
 
-describe("GitHub API client: network errors", () => {
+describe("GitHub API client errors", () => {
   let fake;
   let api;
   beforeEach(async () => {
@@ -195,6 +197,13 @@ describe("GitHub API client: network errors", () => {
       token: "secret-token",
       retryDelayMs: 1,
     });
+
+  it("reports a GitHub rate-limit 403 without a token-scope hint", async () => {
+    fake.state.userForbidden = { message: "API rate limit exceeded" };
+    await expect(client().user()).rejects.toThrow(
+      'GET /api/user failed: HTTP 403. {"message":"API rate limit exceeded"}',
+    );
+  });
 
   it("retries a GET whose connection was cut, then succeeds", async () => {
     fake.state.dropGets = 2;

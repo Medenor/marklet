@@ -149,6 +149,7 @@ gh auth login
 ```
 
 The script takes the token from `gh auth token`. To use another token, set the environment variable `GITHUB_TOKEN` instead.
+If GitHub returns HTTP 403, check the response printed by the script for details such as a rate limit or a permission error.
 
 The token is only sent to GitHub's API, in the `Authorization` header, and is never printed.
 
