@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.1.1] - 2026-12-04
+
 ### Added
 
 - `make release-prepare VERSION=X.Y.Z` and `make release-prepare-dry-run VERSION=X.Y.Z` (maintainer only): bump `package.json`, `package-lock.json` and the `[Unreleased]` changelog entries to the new version, then rebuild and run the tests. The dry run shows the changes and writes nothing.
@@ -15,6 +17,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - `make release` reports GitHub’s HTTP 403 response without assuming a token permission problem.
 - `make release`: a network error while reading from GitHub is retried (up to three attempts) and reported with its cause, instead of a bare `fetch failed`.
 - `package-lock.json` had the root version `2.0.0` while `package.json` said `1.1.0`. Both are now kept in step by `make release-prepare`.
+
+### Security
+
+- Updated DOMPurify to 3.5.1 and the development dependency cross-spawn to 7.1.2 to resolve npm audit advisories.
 
 ## [1.1.0] - 2026-11-18
 
@@ -58,7 +64,8 @@ First release of Marklet, inspired by [marqdown](https://github.com/marqdown/mar
 - All rendered HTML is sanitised with DOMPurify, so a crafted Markdown file cannot run script. (marqdown renders embedded HTML as written, by design.)
 - Content Security Policy: no network access at all, and scripts allowed by hash only.
 
-[Unreleased]: https://github.com/Medenor/marklet/compare/v1.1.0...HEAD
+[Unreleased]: https://github.com/Medenor/marklet/compare/v1.1.1...HEAD
+[1.1.1]: https://github.com/Medenor/marklet/compare/v1.1.0...v1.1.1
 [1.1.0]: https://github.com/Medenor/marklet/releases/tag/v1.1.0
 [1.0.1]: https://github.com/Medenor/marklet/releases/tag/v1.0.1
 [1.0.0]: https://github.com/Medenor/marklet/releases/tag/v1.0.0
