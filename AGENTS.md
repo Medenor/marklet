@@ -25,3 +25,17 @@ Package manager: `npm` (not yarn or pnpm). Hosted on GitHub (`github.com/Medenor
 - Colours come from the CSS variables in `src/styles.css` / `src/preview.css`, defined for light and dark themes.
 - New behaviour gets a test: rendering and sanitising in `tests/render.test.ts`, user-visible behaviour in `tests/e2e.mjs` (runs the built file via `file://`), release tooling in `tests/release.test.mjs` (fake GitHub API, never the real GitHub).
 - Any user-visible change updates `README.md`, the in-app help dialog in `index.html` if shortcuts or behaviour change, and `CHANGELOG.md` under `[Unreleased]`, in the same task.
+
+## Agent skills
+
+### Issue tracker
+
+GitHub Issues on `Medenor/marklet`, via the `gh` CLI. See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+Default triage labels: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`. See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context: one `GLOSSARY.md` and `docs/adr/` at the repo root. See `docs/agents/domain.md`.
